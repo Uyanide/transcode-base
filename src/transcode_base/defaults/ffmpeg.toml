@@ -2,6 +2,8 @@ filters = [
     # "scale=1920:1080:flags=lanczos", # e.g.
 ]
 
+[video.copy]
+
 [video.libvvenc]
 preset  = "fast"
 qpa     = "0"
@@ -41,7 +43,11 @@ svtav1-params = "tune=0:enable-qm=1"
 
 [audio.libopus]
 "b:a" = "128k"
-vbr   = "1"
+vbr   = "1" # on, default
 
 [audio.libfdk_aac]
-"b:a" = "128k"
+vbr = "5" # 96~112k mono
+
+[audio.aac]
+"q:a" = "1" # around 128k stereo
+aac_coder = "nmr" # default since ffmpeg 9.1
